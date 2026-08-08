@@ -2941,3 +2941,23 @@ html[data-theme="light"] .action-menu-toggle {
 .account-register-bottom {
   margin-top: clamp(10px, 2vw, 18px);
 }
+
+.account-register-prompt {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.text-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}

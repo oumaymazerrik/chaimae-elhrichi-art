@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260712-03" />
+    <link rel="stylesheet" href="styles.css?v=20260808-02" />
   </head>
   <body data-page="account">
     <header class="site-header dark" data-reveal>
@@ -62,16 +62,10 @@
           <p class="account-message" id="loginMessage"></p>
         </form>
 
-        <form class="account-card account-register-bottom" id="registerForm">
-          <p class="eyebrow">Nouveau client</p>
-          <h2>Creer un compte</h2>
-          <label>Nom complet<input name="name" type="text" autocomplete="name" required /></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
-          <label>Telephone<input name="phone" type="tel" autocomplete="tel" placeholder="Ex. +212 6..." /></label>
-          <label>Mot de passe<input name="password" type="password" autocomplete="new-password" minlength="6" required /></label>
-          <button class="button ghost" type="submit">Creer mon compte</button>
-          <p class="account-message" id="registerMessage"></p>
-        </form>
+        <p class="account-register-prompt" id="registerPrompt">
+          Vous n'avez pas encore de compte ?
+          <a class="text-button" href="inscription.html">S'inscrire</a>
+        </p>
       </section>
     </main>
 
@@ -81,6 +75,6 @@
     </footer>
 
     <script src="data.js?v=20260806-01"></script>
-    <script src="script.js?v=20260712-03"></script>
+    <script src="script.js?v=20260808-02"></script>
   </body>
 </html>

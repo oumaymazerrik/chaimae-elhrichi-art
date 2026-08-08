@@ -71,7 +71,7 @@ function renderFavoritesPage() {
   }
   target.innerHTML = favorites.map((art) => `
     <button class="art-card" type="button" data-favorite-open="${artworkId(art)}" data-reveal>
-      <span class="art-frame"><img src="${art.image}" alt="${art.title}" loading="lazy" /><span class="art-badge">${art.price}</span></span>
+      <span class="art-frame"><img src="${art.image}" alt="${art.title}" loading="lazy" /><span class="art-badge">${art.size}</span></span>
       <span class="art-meta"><span><span class="art-title">${art.title}</span><span class="art-category">${art.category}</span></span><span class="art-price">Voir</span></span>
     </button>
   `).join("");
@@ -233,10 +233,11 @@ function accountSummary(account) {
 function showAccountPageState() {
   const account = getCurrentAccount();
   const registerForm = document.querySelector("#registerForm");
+  const registerPrompt = document.querySelector("#registerPrompt");
   const profile = document.querySelector("#accountProfile");
   const welcome = document.querySelector("#profileWelcome");
   const profileForm = document.querySelector("#profileForm");
-  if (registerForm) registerForm.hidden = !!account;
+  if (registerPrompt) registerPrompt.hidden = !!account;
   if (!profile || !profileForm) return;
 
   profile.hidden = !account;
@@ -280,9 +281,12 @@ function setupAccount() {
     saveAccounts([...accounts, account]);
     setCurrentAccount(email);
     registerForm.reset();
-    registerMessage.textContent = "Compte cree et connecte.";
+    registerMessage.textContent = "Compte cree. Redirection vers la connexion...";
     showAccountPageState();
     renderCartPage();
+    window.setTimeout(() => {
+      window.location.href = "compte.html";
+    }, 900);
   });
 
   loginForm?.addEventListener("submit", async (event) => {
@@ -514,7 +518,7 @@ function renderGallery(filter = "all") {
         <button class="art-card" type="button" data-index="${allArtworks.indexOf(art)}" data-reveal style="transition-delay: ${Math.min(index * 35, 260)}ms">
           <span class="art-frame">
             <img src="${art.image}" alt="${art.title}" loading="lazy" />
-            <span class="art-badge">${art.price}</span>
+            <span class="art-badge">${art.size}</span>
           </span>
           <span class="art-meta">
             <span>
