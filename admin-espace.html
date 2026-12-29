@@ -3,92 +3,99 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chaimae Elhrichi | Espace prive</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260712-03" />
+    <title>Gestion des tableaux | Chaimae Elhrichi</title>
+    <meta name="description" content="Espace réservé à l'artiste." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#171816" />
+    <link rel="icon" href="CHAMASITE/web/icone.png" type="image/png" />
+    <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function (c, d) {
+        c.classList.add("js");
+        try {
+          d = localStorage.getItem("chaimae-theme");
+          if (sessionStorage.getItem("chaimae-ouverture")) c.classList.add("deja-vu");
+        } catch (e) {}
+        c.dataset.theme = d === "dark" ? "dark" : "light";
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="styles.css?v=20261229-2" />
+    <script defer src="data.js?v=20261229-2"></script>
+    <script defer src="media.js?v=20261229-2"></script>
+    <script defer src="script.js?v=20261229-2"></script>
+    <script defer src="admin.js?v=20261229-2"></script>
   </head>
   <body data-page="admin-private">
-    <header class="site-header dark" data-reveal>
-      <button class="action-menu-toggle" type="button" data-action-menu-toggle aria-label="Ouvrir le menu client" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <a class="brand" href="index.html"><span>Chaimae Elhrichi</span><small>Espace prive</small></a>
-      <nav aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="galerie.html">Galerie</a>
-        <a href="commander.html">Commander</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <div class="header-actions" aria-label="Actions rapides">
-        <button class="icon-action" type="button" data-search-open aria-label="Rechercher une oeuvre" data-menu-label="Recherche">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
-        </button>
-        <a class="icon-action account-icon" href="compte.html" data-account-link aria-label="Compte client" data-menu-label="Compte">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6"></path></svg>
-        </a>
-        <a class="icon-action" href="favoris.html" aria-label="Wishlist" data-menu-label="Wishlist">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
-          <span class="action-count" data-favorite-count>0</span>
-        </a>
-        <a class="icon-action" href="panier.html" aria-label="Panier" data-menu-label="Panier">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-          <span class="action-count" data-cart-count>0</span>
-        </a>
-      </div>      <button class="theme-toggle" type="button" aria-label="Activer le mode clair" aria-pressed="false">
-        <span class="theme-toggle-mark" aria-hidden="true"></span>
-        <span class="theme-toggle-text">Light</span>
-      </button>
-    </header>
-
-    <main class="page-main admin-page">
-      <section class="page-intro" data-reveal>
-        <p class="eyebrow">Espace prive</p>
-        <h1>Gestion des tableaux</h1>
-        <p>Ajoutez un nouveau tableau, consultez les ajouts et supprimez une oeuvre si necessaire.</p>
-      </section>
-
-      <section class="admin-panel" id="adminPanel">
-        <form class="commission-form admin-form" id="adminArtworkForm">
-          <label>Titre du tableau<input name="title" type="text" required placeholder="Ex. Le Roi du Silence" /></label>
-          <label>Categorie
-            <select name="category" required>
-              <option value="portrait">Portrait</option>
-              <option value="animalier">Animalier</option>
-              <option value="paysage">Paysage</option>
-              <option value="imaginaire">Imaginaire</option>
-              <option value="commande">Commande personnalisee</option>
-            </select>
-          </label>
-          <label>Image du tableau<input name="image" type="file" accept="image/*" required /></label>
-          <label>Technique<input name="technique" type="text" placeholder="Acrylique sur toile" /></label>
-          <label>Format<input name="size" type="text" placeholder="Format vertical, 60 x 80 cm..." /></label>
-          <label>Annee<input name="year" type="text" value="2026" /></label>
-          <label>Disponibilite / prix<input name="price" type="text" value="Sur demande" /></label>
-          <label class="full">Description
-            <textarea name="note" rows="5" placeholder="Courte description du tableau..."></textarea>
-          </label>
-          <div class="form-actions full">
-            <button class="button primary" type="submit">Ajouter le tableau</button>
-            <button class="button ghost" id="adminLogoutButton" type="button">Se deconnecter</button>
+    <div class="admin" id="adminPanel" hidden>
+      <aside class="admin-cote mur-noir">
+        <a class="marque" href="index.html"><span>Chaimae Elhrichi</span><small>Espace artiste</small></a>
+        <nav class="admin-nav" aria-label="Espace artiste">
+          <a href="#tableaux" data-vue-lien="tableaux"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 15l3-4 2.5 3 1.5-2 2 3"/></svg>Tableaux<b data-total></b></a>
+          <a href="#ajouter" data-vue-lien="ajouter"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</a>
+          <a href="#commandes" data-vue-lien="commandes"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>Commandes</a>
+        </nav>
+        <div class="admin-cote-bas">
+          <a href="galerie.html" aria-label="Voir la galerie"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="texte">Voir la galerie</span></a>
+          <button type="button" id="adminLogoutButton" aria-label="Se déconnecter"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></svg><span class="texte">Se déconnecter</span></button>
+        </div>
+      </aside>
+      <main class="admin-corps">
+        <section data-vue="tableaux" aria-labelledby="t-tableaux">
+          <div class="admin-vue-tete"><h1 id="t-tableaux" tabindex="-1">Tableaux</h1><a class="bouton plein petit" href="#ajouter">Ajouter un tableau</a></div>
+          <dl class="admin-chiffres" id="adminStats"></dl>
+          <p class="admin-alerte" id="adminLocalNotice" hidden>Les tableaux « Ce navigateur » ne sont visibles que sur cet appareil. Pour les montrer à tous les visiteurs, il faut les ajouter au fichier <code>data.js</code> du site.</p>
+          <div class="admin-outils">
+            <div class="champ"><label for="adminSearch">Rechercher</label><input id="adminSearch" type="search" placeholder="Titre ou technique" autocomplete="off" /></div>
+            <div class="champ"><label for="adminCategory">Collection</label><select id="adminCategory"><option value="">Toutes</option><option value="portrait">Portrait</option><option value="animalier">Animalier</option><option value="paysage">Paysage</option><option value="imaginaire">Imaginaire</option><option value="commande">Commande personnalisée</option></select></div>
+            <div class="champ"><label for="adminState">État</label><select id="adminState"><option value="">Tous</option><option value="publie">Publié</option><option value="local">Ce navigateur</option></select></div>
           </div>
-        </form>
-
-        <section class="admin-list-section">
-          <p class="eyebrow">Tableaux ajoutes</p>
-          <div class="admin-art-list" id="adminArtList"></div>
+          <p class="discret" id="adminCount" role="status"></p>
+          <table class="tableau">
+            <thead><tr><th scope="col"><span class="sr">Image</span></th><th scope="col">Titre</th><th scope="col">Collection</th><th scope="col">Format</th><th scope="col">Prix</th><th scope="col">État</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+            <tbody id="adminArtList"></tbody>
+          </table>
+          <p class="admin-vide" id="adminEmpty" hidden></p>
         </section>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <p>Espace prive de Chaimae Elhrichi.</p>
-      <a href="galerie.html">Voir la galerie</a>
-    </footer>
+        <section data-vue="ajouter" aria-labelledby="adminFormTitle" hidden>
+          <div class="admin-vue-tete"><h1 id="adminFormTitle" tabindex="-1">Ajouter un tableau</h1></div>
+          <form class="formulaire" id="adminArtworkForm" novalidate>
+            <div class="champ"><label for="f-title">Titre du tableau</label><input id="f-title" name="title" type="text" placeholder="Ex. Le Roi du Silence" required data-manque="Donnez un titre au tableau."/></div>
+            <div class="champ"><label for="f-category">Collection</label><select id="f-category" name="category" required><option value="portrait">Portrait</option><option value="animalier">Animalier</option><option value="paysage">Paysage</option><option value="imaginaire">Imaginaire</option><option value="commande">Commande personnalisée</option></select></div>
+            <div class="champ large"><label for="f-image">Image du tableau</label><input id="f-image" name="image" type="file" accept="image/*" required data-manque="Choisissez une image." /><img class="apercu" id="adminPreview" alt="Aperçu du tableau" hidden /></div>
+            <div class="champ"><label for="f-technique">Technique <em>(facultatif)</em></label><input id="f-technique" name="technique" type="text" placeholder="Acrylique sur toile"/></div>
+            <div class="champ"><label for="f-size">Format <em>(facultatif)</em></label><input id="f-size" name="size" type="text" placeholder="60 × 80 cm"/></div>
+            <div class="champ"><label for="f-year">Année</label><input id="f-year" name="year" type="text" value="2026" inputmode="numeric"/></div>
+            <div class="champ"><label for="f-price">Disponibilité ou prix</label><input id="f-price" name="price" type="text" value="Sur demande"/></div>
+            <div class="champ large"><label for="f-note">Description <em>(facultatif)</em></label><textarea id="f-note" name="note" rows="4" placeholder="Courte description du tableau…"></textarea></div>
+            <div class="large groupe">
+              <button class="bouton plein" type="submit" id="adminSubmit">Ajouter le tableau</button>
+              <button class="lien" type="button" id="adminCancel">Annuler</button>
+            </div>
+            <p class="message large" id="adminFormMessage" role="status"></p>
+          </form>
+        </section>
 
-    <script src="data.js?v=20260806-01"></script>
-    <script src="script.js?v=20260808-02"></script>
-    <script src="admin.js?v=20260707-7"></script>
+        <section data-vue="commandes" aria-labelledby="t-commandes" hidden>
+          <div class="admin-vue-tete"><h1 id="t-commandes" tabindex="-1">Commandes</h1></div>
+          <p>Le site n'enregistre aucune commande : chaque demande arrive directement dans vos messages, avec le détail des œuvres et les coordonnées du client.</p>
+          <ul class="canaux">
+            <li><span><strong>WhatsApp</strong><br /><span class="discret">Paniers, demandes sur une œuvre, commandes personnalisées</span></span><a class="bouton petit" href="https://web.whatsapp.com/" target="_blank" rel="noreferrer">Ouvrir WhatsApp</a></li>
+            <li><span><strong>Email</strong><br /><span class="discret">Demandes envoyées par email</span></span><a class="bouton petit" href="https://mail.google.com/mail/#search/%22Commande+de+tableau%22" target="_blank" rel="noreferrer">Ouvrir Gmail</a></li>
+            <li><span><strong>Instagram</strong><br /><span class="discret">Messages de @ch.elhrichi_art</span></span><a class="bouton petit" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noreferrer">Ouvrir Instagram</a></li>
+          </ul>
+          <p class="a-savoir">Un suivi des commandes dans cet espace, ou le paiement par carte (Stripe, PayPal, CMI, Payzone), demande un serveur que le site n'a pas aujourd'hui.</p>
+        </section>
+      </main>
+      <dialog class="boite" id="adminConfirm" aria-labelledby="adminConfirmTitle">
+        <h2 id="adminConfirmTitle">Supprimer ce tableau ?</h2>
+        <p id="adminConfirmText"></p>
+        <form class="groupe" method="dialog">
+          <button class="bouton plein petit" value="oui">Supprimer</button>
+          <button class="bouton petit" value="non" autofocus>Garder</button>
+        </form>
+      </dialog>
+    </div>
   </body>
 </html>

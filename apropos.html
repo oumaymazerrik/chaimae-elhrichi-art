@@ -3,80 +3,127 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chaimae Elhrichi | A propos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260712-03" />
+    <title>À propos | Chaimae Elhrichi</title>
+    <meta name="description" content="La démarche de Chaimae Elhrichi, artiste peintre : peindre des présences, pas seulement des images." />
+    <link rel="canonical" href="https://oumaymazerrik.github.io/chaimae-elhrichi-art/apropos.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Chaimae Elhrichi" />
+    <meta property="og:title" content="À propos | Chaimae Elhrichi" />
+    <meta property="og:description" content="La démarche de Chaimae Elhrichi, artiste peintre : peindre des présences, pas seulement des images." />
+    <meta property="og:url" content="https://oumaymazerrik.github.io/chaimae-elhrichi-art/apropos.html" />
+    <meta property="og:image" content="https://oumaymazerrik.github.io/chaimae-elhrichi-art/CHAMASITE/web/partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#171816" />
+    <link rel="icon" href="CHAMASITE/web/icone.png" type="image/png" />
+    <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function (c, d) {
+        c.classList.add("js");
+        try {
+          d = localStorage.getItem("chaimae-theme");
+          if (sessionStorage.getItem("chaimae-ouverture")) c.classList.add("deja-vu");
+        } catch (e) {}
+        c.dataset.theme = d === "dark" ? "dark" : "light";
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="styles.css?v=20261229-2" />
+    <script defer src="js/vendor/gsap.min.js"></script>
+    <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="js/vendor/lenis.min.js"></script>
+    <script defer src="data.js?v=20261229-2"></script>
+    <script defer src="media.js?v=20261229-2"></script>
+    <script defer src="script.js?v=20261229-2"></script>
+    <script defer src="js/motion.js?v=20261229-2"></script>
+    <script defer src="js/visite.js?v=20261229-2"></script>
+    <script defer src="js/toile.js?v=20261229-2"></script>
+    <script defer src="js/cinema.js?v=20261229-2"></script>
   </head>
   <body data-page="about">
-    <header class="site-header dark" data-reveal>
-      <button class="action-menu-toggle" type="button" data-action-menu-toggle aria-label="Ouvrir le menu client" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <a class="brand" href="index.html"><span>Chaimae Elhrichi</span><small>ch.elhrichi_art</small></a>
-      <nav aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="galerie.html">Galerie</a>
-        <a class="active" href="apropos.html">A propos</a>
-        <a href="commander.html">Commander</a>
-        <a href="contact.html">Contact</a>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <a class="marque" href="index.html" aria-label="Chaimae Elhrichi, accueil"><span>Chaimae Elhrichi</span><small>ch.elhrichi_art</small></a>
+      <nav class="nav" id="navigation" aria-label="Navigation principale">
+        <ul class="nav-principale">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="apropos.html" aria-current="page">À propos</a></li>
+          <li><a href="commander.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <ul class="nav-client">
+          <li><a href="favoris.html">Wishlist</a></li>
+          <li><a href="compte.html" data-account-link>Compte client</a></li>
+          <li><a href="panier.html">Panier</a></li>
+          <li><button type="button" data-search-open>Rechercher</button></li>
+        </ul>
       </nav>
-      <div class="header-actions" aria-label="Actions rapides">
-        <button class="icon-action" type="button" data-search-open aria-label="Rechercher une oeuvre" data-menu-label="Recherche">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
-        </button>
-        <a class="icon-action account-icon" href="compte.html" data-account-link aria-label="Compte client" data-menu-label="Compte">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6"></path></svg>
-        </a>
-        <a class="icon-action" href="favoris.html" aria-label="Wishlist" data-menu-label="Wishlist">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
-          <span class="action-count" data-favorite-count>0</span>
-        </a>
-        <a class="icon-action" href="panier.html" aria-label="Panier" data-menu-label="Panier">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-          <span class="action-count" data-cart-count>0</span>
-        </a>
-      </div>      <button class="theme-toggle" type="button" aria-label="Activer le mode clair" aria-pressed="false">
-        <span class="theme-toggle-mark" aria-hidden="true"></span>
-        <span class="theme-toggle-text">Light</span>
-      </button>
+      <div class="actions">
+        <button class="action repli" type="button" data-search-open aria-label="Rechercher une œuvre"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></button>
+        <a class="action repli" href="compte.html" aria-label="Compte client" data-account-link><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6"/></svg></a>
+        <a class="action repli" href="favoris.html" aria-label="Wishlist"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span class="compte-bulle" data-favorite-count hidden>0</span></a>
+        <a class="action" href="panier.html" aria-label="Panier"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="compte-bulle" data-cart-count hidden>0</span></a>
+        <button class="action bascule-theme" type="button" data-theme-toggle aria-label="Activer le mode sombre"><svg class="icone lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="icone soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+        <button class="bouton-menu" type="button" data-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+      </div>
     </header>
 
-    <main class="page-main">
-      <section class="about-page">
-        <div class="about-portrait about-rotator" data-about-rotator data-reveal>
-          <img src="CHAMASITE/oeuvre-15.jpeg" alt="L'Astronaute aux Tournesols, peinture de Chaimae Elhrichi" />
-          <span class="about-art-caption">L'Astronaute aux Tournesols</span>
+    <main id="contenu" class="page">
+      <section class="apropos-tete">
+        <h1 data-reveal="mots">Peindre des présences, pas seulement des images.</h1>
+        <p class="lead" data-reveal>Je peins des œuvres sensibles où la couleur rencontre le symbole. Mes tableaux peuvent être doux, puissants, intimes ou narratifs, mais ils gardent toujours une chose en commun : une vraie présence visuelle.</p>
+        <figure>
+          <div data-reveal="masque"><video class="artist-video" src="CHAMASITE/chaimae-video-artistique.mp4" poster="CHAMASITE/web/video-affiche.webp" width="720" height="1280" muted loop playsinline preload="none" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback aria-label="Vidéo artistique de Chaimae Elhrichi"></video></div>
+        </figure>
+      </section>
+
+      <section class="approche mur-noir" aria-label="Regarder de loin, puis s'approcher">
+        <div class="approche-image">
+          <img src="CHAMASITE/web/oeuvre-01-800.webp" srcset="CHAMASITE/web/oeuvre-01-480.webp 480w, CHAMASITE/web/oeuvre-01-800.webp 800w, CHAMASITE/web/oeuvre-01-988.webp 988w" sizes="(max-width: 767px) 160vw, 120vw" width="988" height="1275" alt="Éclosion de l'Âme, portrait en gris entouré de tournesols et d'une hirondelle" loading="lazy" decoding="async" />
         </div>
-        <div class="about-copy" data-reveal>
-          <p class="eyebrow">Demarche artistique</p>
-          <h1>Peindre des presences, pas seulement des images.</h1>
-          <p>
-            Je peins des oeuvres sensibles ou la couleur rencontre le symbole. Mes tableaux peuvent
-            etre doux, puissants, intimes ou narratifs, mais ils gardent toujours une chose en commun :
-            une vraie presence visuelle.
-          </p>
-          <p>
-            Mon univers traverse les portraits, la nature, les animaux, les paysages et les scenes
-            imaginaires. J'aime construire des tableaux qui attirent le regard de loin, puis revelent
-            des details lorsqu'on s'en approche.
-          </p>
-          <p>
-            Pour les commandes, je pars de votre envie : une ambiance, une personne, un animal,
-            un souvenir, une couleur dominante ou une piece a habiller. Le resultat reste une oeuvre
-            originale, pensee pour vous.
-          </p>
+        <p class="approche-texte loin lead">Mon univers traverse les portraits, la nature, les animaux, les paysages et les scènes imaginaires. J'aime construire des tableaux qui attirent le regard de loin,</p>
+        <p class="approche-texte pres lead">puis révèlent des détails lorsqu'on s'en approche.</p>
+      </section>
+
+      <section class="frise" aria-label="Les œuvres de l'atelier">
+        <div class="frise-piste" data-frise data-liste></div>
+      </section>
+
+      <section class="projet">
+        <figure>
+          <div data-reveal="masque"><img src="CHAMASITE/web/signature-560.webp" srcset="CHAMASITE/web/signature-560.webp 560w" sizes="(max-width: 767px) 80vw, 38vw" width="560" height="397" alt="Signature de Chaimae peinte à l'encre noire au bas d'une toile" loading="lazy" decoding="async" /></div>
+          <figcaption>La signature de l'artiste, détail de <i>Deux Cœurs au Soleil</i></figcaption>
+        </figure>
+        <div>
+          <p class="lead" data-reveal>Pour les commandes, je pars de votre envie : une ambiance, une personne, un animal, un souvenir, une couleur dominante ou une pièce à habiller. Le résultat reste une œuvre originale, pensée pour vous.</p>
+          <a class="bouton plein" href="commander.html" data-magnetique>Parler d'un projet</a>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <p>Oeuvres originales et commandes sur-mesure.</p>
-      <a href="commander.html">Parler d'un projet</a>
+    <footer class="pied mur-noir">
+      <span class="touche ocean" data-reveal="trait" aria-hidden="true"></span>
+      <div class="pied-haut">
+        <p>Œuvres originales et commandes sur mesure.</p>
+        <a class="bouton plein" href="galerie.html" data-magnetique>Entrer dans la galerie</a>
+      </div>
+      <div class="pied-bas">
+        <span>Chaimae Elhrichi, artiste peintre</span>
+        <ul>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="commander.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Espace artiste</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.instagram.com/ch.elhrichi_art/" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="https://wa.me/212650732531" target="_blank" rel="noreferrer">WhatsApp</a></li>
+        </ul>
+      </div>
     </footer>
-
-    <script src="data.js?v=20260806-01"></script>
-    <script src="script.js?v=20260808-02"></script>
   </body>
 </html>

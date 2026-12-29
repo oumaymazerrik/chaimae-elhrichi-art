@@ -3,97 +3,110 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chaimae Elhrichi | Galerie</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260712-03" />
+    <title>Galerie des œuvres | Chaimae Elhrichi</title>
+    <meta name="description" content="Toutes les œuvres de Chaimae Elhrichi : portraits, animaux, paysages, imaginaire et commandes personnalisées, avec technique, format et prix." />
+    <link rel="canonical" href="https://oumaymazerrik.github.io/chaimae-elhrichi-art/galerie.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Chaimae Elhrichi" />
+    <meta property="og:title" content="Galerie des œuvres | Chaimae Elhrichi" />
+    <meta property="og:description" content="Toutes les œuvres de Chaimae Elhrichi : portraits, animaux, paysages, imaginaire et commandes personnalisées, avec technique, format et prix." />
+    <meta property="og:url" content="https://oumaymazerrik.github.io/chaimae-elhrichi-art/galerie.html" />
+    <meta property="og:image" content="https://oumaymazerrik.github.io/chaimae-elhrichi-art/CHAMASITE/web/partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#171816" />
+    <link rel="icon" href="CHAMASITE/web/icone.png" type="image/png" />
+    <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function (c, d) {
+        c.classList.add("js");
+        try {
+          d = localStorage.getItem("chaimae-theme");
+          if (sessionStorage.getItem("chaimae-ouverture")) c.classList.add("deja-vu");
+        } catch (e) {}
+        c.dataset.theme = d === "dark" ? "dark" : "light";
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="styles.css?v=20261229-2" />
+    <script defer src="data.js?v=20261229-2"></script>
+    <script defer src="media.js?v=20261229-2"></script>
+    <script defer src="script.js?v=20261229-2"></script>
+    <script defer src="js/motion.js?v=20261229-2"></script>
+    <script defer src="js/visite.js?v=20261229-2"></script>
   </head>
   <body data-page="gallery">
-    <header class="site-header dark" data-reveal>
-      <button class="action-menu-toggle" type="button" data-action-menu-toggle aria-label="Ouvrir le menu client" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <a class="brand" href="index.html"><span>Chaimae Elhrichi</span><small>ch.elhrichi_art</small></a>
-      <nav aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a class="active" href="galerie.html">Galerie</a>
-        <a href="apropos.html">A propos</a>
-        <a href="commander.html">Commander</a>
-        <a href="contact.html">Contact</a>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <a class="marque" href="index.html" aria-label="Chaimae Elhrichi, accueil"><span>Chaimae Elhrichi</span><small>ch.elhrichi_art</small></a>
+      <nav class="nav" id="navigation" aria-label="Navigation principale">
+        <ul class="nav-principale">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="galerie.html" aria-current="page">Galerie</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="commander.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <ul class="nav-client">
+          <li><a href="favoris.html">Wishlist</a></li>
+          <li><a href="compte.html" data-account-link>Compte client</a></li>
+          <li><a href="panier.html">Panier</a></li>
+          <li><button type="button" data-search-open>Rechercher</button></li>
+        </ul>
       </nav>
-      <div class="header-actions" aria-label="Actions rapides">
-        <button class="icon-action" type="button" data-search-open aria-label="Rechercher une oeuvre" data-menu-label="Recherche">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
-        </button>
-        <a class="icon-action account-icon" href="compte.html" data-account-link aria-label="Compte client" data-menu-label="Compte">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6"></path></svg>
-        </a>
-        <a class="icon-action" href="favoris.html" aria-label="Wishlist" data-menu-label="Wishlist">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
-          <span class="action-count" data-favorite-count>0</span>
-        </a>
-        <a class="icon-action" href="panier.html" aria-label="Panier" data-menu-label="Panier">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-          <span class="action-count" data-cart-count>0</span>
-        </a>
-      </div>      <button class="theme-toggle" type="button" aria-label="Activer le mode clair" aria-pressed="false">
-        <span class="theme-toggle-mark" aria-hidden="true"></span>
-        <span class="theme-toggle-text">Light</span>
-      </button>
+      <div class="actions">
+        <button class="action repli" type="button" data-search-open aria-label="Rechercher une œuvre"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></button>
+        <a class="action repli" href="compte.html" aria-label="Compte client" data-account-link><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6"/></svg></a>
+        <a class="action repli" href="favoris.html" aria-label="Wishlist"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span class="compte-bulle" data-favorite-count hidden>0</span></a>
+        <a class="action" href="panier.html" aria-label="Panier"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="compte-bulle" data-cart-count hidden>0</span></a>
+        <button class="action bascule-theme" type="button" data-theme-toggle aria-label="Activer le mode sombre"><svg class="icone lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="icone soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+        <button class="bouton-menu" type="button" data-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+      </div>
     </header>
 
-    <main class="page-main">
-      <section class="page-intro" data-reveal>
-        <p class="eyebrow">Exposition</p>
-        <h1>Galerie des oeuvres</h1>
-        <p>
-          Cliquez sur une oeuvre pour l'ouvrir en grand, decouvrir son titre artistique
-          et demander une piece similaire ou une commande personnalisee.
-        </p>
+    <main id="contenu" class="page">
+      <section class="tete tete-galerie">
+        <h1 data-reveal="mots">Galerie des œuvres</h1>
+        <span class="touche rose" data-reveal="trait" aria-hidden="true"></span>
+        <p data-reveal>Ouvrez une œuvre pour la voir en grand, lire son cartel, puis la demander ou commander une pièce personnalisée.</p>
       </section>
-
-      <section class="gallery-section">
-        <div class="filters" aria-label="Filtrer la galerie" data-reveal>
-          <button class="filter active" type="button" data-filter="all">Tout</button>
-          <button class="filter" type="button" data-filter="portrait">Portraits</button>
-          <button class="filter" type="button" data-filter="animalier">Animalier</button>
-          <button class="filter" type="button" data-filter="paysage">Paysages</button>
-          <button class="filter" type="button" data-filter="imaginaire">Imaginaire</button>
-          <button class="filter" type="button" data-filter="commande">Commandes</button>
+      <div class="filtres">
+        <div class="filtres-liste" role="group" aria-label="Filtrer la galerie">
+          <button class="filtre" type="button" data-filter="all" aria-pressed="true">Tout</button>
+          <button class="filtre" type="button" data-filter="portrait" aria-pressed="false">Portraits</button>
+          <button class="filtre" type="button" data-filter="animalier" aria-pressed="false">Animalier</button>
+          <button class="filtre" type="button" data-filter="paysage" aria-pressed="false">Paysages</button>
+          <button class="filtre" type="button" data-filter="imaginaire" aria-pressed="false">Imaginaire</button>
+          <button class="filtre" type="button" data-filter="commande" aria-pressed="false">Commandes</button>
         </div>
-        <p class="gallery-note" data-reveal>Les oeuvres sont presentees comme une visite d'atelier : cliquez pour ouvrir les details, puis contactez Chaimae directement.</p>
-        <div class="art-grid" id="artGrid" aria-live="polite"></div>
-      </section>
+        <button class="bouton petit" type="button" data-exposition><span class="long">Mode exposition</span><span class="court">Exposition</span></button>
+      </div>
+      <p class="sr" id="galleryStatus" role="status"></p>
+      <section class="accrochage" id="artGrid" data-liste aria-label="Œuvres"></section>
     </main>
 
-    <dialog class="lightbox" id="lightbox" aria-label="Details de l'oeuvre">
-      <button class="close-lightbox" type="button" aria-label="Fermer">&times;</button>
-      <div class="lightbox-layout">
-        <img id="lightboxImage" alt="" />
-        <div class="lightbox-copy">
-          <p class="eyebrow" id="lightboxCategory"></p>
-          <h2 id="lightboxTitle"></h2>
-          <p id="lightboxNote" class="art-note"></p>
-          <dl>
-            <div><dt>Technique</dt><dd id="lightboxTechnique"></dd></div>
-            <div><dt>Format</dt><dd id="lightboxSize"></dd></div>
-            <div><dt>Annee</dt><dd id="lightboxYear"></dd></div>
-            <div><dt>Disponibilite</dt><dd id="lightboxPrice"></dd></div>
-          </dl>
-          <a class="button primary" id="lightboxWhatsapp" target="_blank" rel="noreferrer">Demander cette oeuvre</a>
-          <button class="button ghost" type="button" id="lightboxAddCart">Ajouter au panier</button>
-          <button class="button ghost" type="button" id="lightboxFavorite">Ajouter a la wishlist</button>
-        </div>
+    <footer class="pied mur-noir">
+      <span class="touche ocean" data-reveal="trait" aria-hidden="true"></span>
+      <div class="pied-haut">
+        <p>Chaque tableau est unique.</p>
+        <a class="bouton plein" href="commander.html" data-magnetique>Commander une œuvre</a>
       </div>
-    </dialog>
-
-    <footer class="footer">
-      <p>Chaque tableau est unique.</p>
-      <a href="commander.html">Commander une oeuvre</a>
+      <div class="pied-bas">
+        <span>Chaimae Elhrichi, artiste peintre</span>
+        <ul>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="commander.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Espace artiste</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.instagram.com/ch.elhrichi_art/" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="https://wa.me/212650732531" target="_blank" rel="noreferrer">WhatsApp</a></li>
+        </ul>
+      </div>
     </footer>
-
-    <script src="data.js?v=20260806-01"></script>
-    <script src="script.js?v=20260808-02"></script>
   </body>
 </html>

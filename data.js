@@ -17,7 +17,7 @@ const artworks = [
     size: "30 × 40 cm",
     year: "2026",
     price: "3 500 DH",
-    note: "Une scene marocaine douce, traversee par la lumiere et le mouvement du troupeau.",
+    note: "Une scène marocaine douce, traversée par la lumière et le mouvement du troupeau.",
   },
   {
     title: "Deux Cœurs au Soleil",
@@ -27,7 +27,7 @@ const artworks = [
     size: "30 × 30 cm",
     year: "2026",
     price: "800 DH",
-    note: "Deux oiseaux rapproches devant un soleil d'or, comme une declaration tranquille.",
+    note: "Deux oiseaux rapprochés devant un soleil d'or, comme une déclaration tranquille.",
   },
   {
     title: "Les Sommets Dorés",
@@ -37,7 +37,7 @@ const artworks = [
     size: "120 × 75 cm",
     year: "2026",
     price: "3 000 DH",
-    note: "Un paysage montagneux lumineux, entre froid bleute et sommets dores.",
+    note: "Un paysage montagneux lumineux, entre froid bleuté et sommets dorés.",
   },
   {
     title: "Le Roi du Silence",
@@ -56,8 +56,8 @@ const artworks = [
     technique: "Acrylique et texture sur toile",
     size: "80 × 80 cm",
     year: "2026",
-    price: "Commande personnalisee",
-    note: "Une composition rouge et verte, hommage affectif a la transmission.",
+    price: "Commande personnalisée",
+    note: "Une composition rouge et verte, hommage affectif à la transmission.",
   },
   {
     title: "La Gardienne des Mers (L'Âme de l'Océan)",
@@ -77,7 +77,7 @@ const artworks = [
     size: "50 × 60 cm",
     year: "2026",
     price: "3 500 DH",
-    note: "Un lion clair et intense, compose comme une icone de force tranquille.",
+    note: "Un lion clair et intense, composé comme une icône de force tranquille.",
   },
   {
     title: "Route vers les Cimes",
@@ -87,7 +87,7 @@ const artworks = [
     size: "50 × 70 cm",
     year: "2026",
     price: "1 400 DH",
-    note: "Une commande automobile qui mele passion mecanique, paysage et horizon.",
+    note: "Une commande automobile qui mêle passion mécanique, paysage et horizon.",
   },
   {
     title: "Mawada wa Rahma",
@@ -97,7 +97,7 @@ const artworks = [
     size: "80 × 40 cm",
     year: "2026",
     price: "1 500 DH",
-    note: "Une piece calligraphique en relief, entre matiere ancienne et douceur florale.",
+    note: "Une pièce calligraphique en relief, entre matière ancienne et douceur florale.",
   },
   {
     title: "Au-delà de l'Écran",
@@ -107,7 +107,7 @@ const artworks = [
     size: "30 × 30 cm",
     year: "2026",
     price: "900 DH",
-    note: "Une salle de cinema vide ou l'imaginaire prend l'ecran et traverse les sieges.",
+    note: "Une salle de cinéma vide où l'imaginaire prend l'écran et traverse les sièges.",
   },
   {
     title: "Vers l'Inconnu",
@@ -117,7 +117,7 @@ const artworks = [
     size: "50 × 70 cm",
     year: "2026",
     price: "3 000 DH",
-    note: "Un navire de face, porte par une mer vive sous un ciel flamboyant.",
+    note: "Un navire de face, porté par une mer vive sous un ciel flamboyant.",
   },
   {
     title: "L'Autre Monde",
@@ -127,7 +127,7 @@ const artworks = [
     size: "70 × 90 cm",
     year: "2026",
     price: "6 000 DH",
-    note: "Un astronaute pose dans un champ de tournesols, entre science-fiction et reve terrestre.",
+    note: "Un astronaute posé dans un champ de tournesols, entre science-fiction et rêve terrestre.",
   },
   {
     title: "Portrait – Regards à Rayures",
@@ -137,7 +137,7 @@ const artworks = [
     size: "30 × 30 cm",
     year: "2026",
     price: "500 DH",
-    note: "Une figure pop aux lunettes rouges, fragmentee par des bandes de couleur.",
+    note: "Une figure pop aux lunettes rouges, fragmentée par des bandes de couleur.",
   },
 ];
 
@@ -146,6 +146,6 @@ const categoryLabel = {
   animalier: "Animalier",
   paysage: "Paysage",
   imaginaire: "Imaginaire",
-  commande: "Commande personnalisee",
+  commande: "Commande personnalisée",
 };
 

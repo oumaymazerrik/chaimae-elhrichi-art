@@ -3,78 +3,117 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chaimae Elhrichi | Compte client</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260808-02" />
+    <title>Compte client | Chaimae Elhrichi</title>
+    <meta name="description" content="Votre compte client pour préparer une commande." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#171816" />
+    <link rel="icon" href="CHAMASITE/web/icone.png" type="image/png" />
+    <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function (c, d) {
+        c.classList.add("js");
+        try {
+          d = localStorage.getItem("chaimae-theme");
+          if (sessionStorage.getItem("chaimae-ouverture")) c.classList.add("deja-vu");
+        } catch (e) {}
+        c.dataset.theme = d === "dark" ? "dark" : "light";
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="styles.css?v=20261229-2" />
+    <script defer src="data.js?v=20261229-2"></script>
+    <script defer src="media.js?v=20261229-2"></script>
+    <script defer src="script.js?v=20261229-2"></script>
+    <script defer src="js/motion.js?v=20261229-2"></script>
+    <script defer src="js/visite.js?v=20261229-2"></script>
   </head>
   <body data-page="account">
-    <header class="site-header dark" data-reveal>
-      <button class="action-menu-toggle" type="button" data-action-menu-toggle aria-label="Ouvrir le menu client" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <a class="brand" href="index.html"><span>Chaimae Elhrichi</span><small>ch.elhrichi_art</small></a>
-      <nav aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="galerie.html">Galerie</a>
-        <a href="apropos.html">A propos</a>
-        <a href="commander.html">Commander</a>
-        <a href="contact.html">Contact</a>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <a class="marque" href="index.html" aria-label="Chaimae Elhrichi, accueil"><span>Chaimae Elhrichi</span><small>ch.elhrichi_art</small></a>
+      <nav class="nav" id="navigation" aria-label="Navigation principale">
+        <ul class="nav-principale">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="commander.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <ul class="nav-client">
+          <li><a href="favoris.html">Wishlist</a></li>
+          <li><a href="compte.html" data-account-link>Compte client</a></li>
+          <li><a href="panier.html">Panier</a></li>
+          <li><button type="button" data-search-open>Rechercher</button></li>
+        </ul>
       </nav>
-      <div class="header-actions" aria-label="Actions rapides">
-        <button class="icon-action" type="button" data-search-open aria-label="Rechercher une oeuvre" data-menu-label="Recherche">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
-        </button>
-        <a class="icon-action account-icon" href="compte.html" data-account-link aria-label="Compte client" data-menu-label="Compte">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6"></path></svg>
-        </a>
-        <a class="icon-action" href="favoris.html" aria-label="Wishlist" data-menu-label="Wishlist">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
-          <span class="action-count" data-favorite-count>0</span>
-        </a>
-        <a class="icon-action" href="panier.html" aria-label="Panier" data-menu-label="Panier">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-          <span class="action-count" data-cart-count>0</span>
-        </a>
-      </div>      <button class="theme-toggle" type="button" aria-label="Activer le mode clair" aria-pressed="false">
-        <span class="theme-toggle-mark" aria-hidden="true"></span>
-        <span class="theme-toggle-text">Light</span>
-      </button>
+      <div class="actions">
+        <button class="action repli" type="button" data-search-open aria-label="Rechercher une œuvre"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></button>
+        <a class="action repli" href="compte.html" aria-label="Compte client" data-account-link><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6"/></svg></a>
+        <a class="action repli" href="favoris.html" aria-label="Wishlist"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span class="compte-bulle" data-favorite-count hidden>0</span></a>
+        <a class="action" href="panier.html" aria-label="Panier"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="compte-bulle" data-cart-count hidden>0</span></a>
+        <button class="action bascule-theme" type="button" data-theme-toggle aria-label="Activer le mode sombre"><svg class="icone lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="icone soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+        <button class="bouton-menu" type="button" data-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+      </div>
     </header>
 
-    <main class="page-main account-page">
-      <section class="page-intro" data-reveal>
-        <p class="eyebrow">Compte client</p>
-        <h1>Se connecter</h1>
-        <p>
-          Connectez-vous pour retrouver vos informations de commande plus facilement.
-        </p>
+    <main id="contenu" class="page">
+      <section class="tete">
+        <h1 id="accountTitle" tabindex="-1">Se connecter</h1>
+        <span class="touche rose" data-reveal="trait" aria-hidden="true"></span>
+        <p id="accountIntro">Connectez-vous pour retrouver vos informations de commande plus facilement.</p>
       </section>
-
-      <section class="account-layout account-layout-simple" data-reveal>
-        <form class="account-card" id="loginForm">
-          <p class="eyebrow">Deja client</p>
-          <h2>Se connecter</h2>
-          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
-          <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required /></label>
-          <button class="button primary" type="submit">Se connecter</button>
-          <p class="account-message" id="loginMessage"></p>
-        </form>
-
-        <p class="account-register-prompt" id="registerPrompt">
-          Vous n'avez pas encore de compte ?
-          <a class="text-button" href="inscription.html">S'inscrire</a>
-        </p>
-      </section>
+      <div class="compte">
+        <div id="accountLogin">
+          <form class="formulaire" id="loginForm" novalidate>
+            <div class="champ"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required data-manque="Indiquez votre email."/></div>
+            <div class="champ"><label for="f-password">Mot de passe</label><input id="f-password" name="password" type="password" autocomplete="current-password" required data-manque="Indiquez votre mot de passe."/></div>
+            <div><button class="bouton plein" type="submit">Se connecter</button></div>
+            <p class="message" id="loginMessage" role="status"></p>
+          </form>
+          <p class="compte-bas" id="registerPrompt">Vous n'avez pas encore de compte ? <a href="inscription.html">S'inscrire</a></p>
+        </div>
+        <section id="accountProfile" aria-labelledby="profileWelcome" hidden>
+          <h2 id="profileWelcome"></h2>
+          <form class="formulaire" id="profileForm" novalidate>
+            <div class="champ"><label for="f-name">Nom complet</label><input id="f-name" name="name" type="text" autocomplete="name" required data-manque="Indiquez votre nom."/></div>
+            <div class="champ"><label for="f-phone">Téléphone <em>(facultatif)</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"/></div>
+            <div class="champ"><label for="f-instagram">Instagram <em>(facultatif)</em></label><input id="f-instagram" name="instagram" type="text" placeholder="@votre_compte"/></div>
+            <div class="champ"><label for="f-address">Adresse <em>(facultatif)</em></label><input id="f-address" name="address" type="text" autocomplete="street-address"/></div>
+            <div class="large groupe">
+              <button class="bouton plein" type="submit">Enregistrer</button>
+              <a class="lien" href="panier.html">Voir le panier</a>
+              <button class="lien" type="button" id="logoutButton">Se déconnecter</button>
+            </div>
+          </form>
+        </section>
+        <figure>
+          <a class="toile" href="galerie.html#oeuvre-16" data-oeuvre="CHAMASITE/oeuvre-16.jpeg"><img src="CHAMASITE/web/oeuvre-16-800.webp" srcset="CHAMASITE/web/oeuvre-16-480.webp 480w, CHAMASITE/web/oeuvre-16-800.webp 800w, CHAMASITE/web/oeuvre-16-1200.webp 1200w, CHAMASITE/web/oeuvre-16-1586.webp 1586w" sizes="(max-width: 767px) 65vw, 32vw" width="1586" height="1556" alt="Portrait – Regards à Rayures, voir le tableau" decoding="async" /></a>
+          <div class="cartel"><p class="titre-oeuvre">Portrait – Regards à Rayures</p><p>Acrylique sur toile</p></div>
+        </figure>
+        <div><p class="a-savoir">Votre compte est enregistré uniquement dans ce navigateur. Vos coordonnées ne partent qu'avec la commande que vous envoyez vous-même sur WhatsApp.</p></div>
+      </div>
     </main>
 
-    <footer class="footer">
-      <p>Votre compte aide Chaimae a traiter la commande plus vite.</p>
-      <a href="panier.html">Voir le panier</a>
+    <footer class="pied mur-noir">
+      <span class="touche ocean" data-reveal="trait" aria-hidden="true"></span>
+      <div class="pied-haut">
+        <p>Votre compte aide Chaimae à traiter la commande plus vite.</p>
+        <a class="bouton plein" href="panier.html" data-magnetique>Voir le panier</a>
+      </div>
+      <div class="pied-bas">
+        <span>Chaimae Elhrichi, artiste peintre</span>
+        <ul>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="commander.html">Commander</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Espace artiste</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://www.instagram.com/ch.elhrichi_art/" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="https://wa.me/212650732531" target="_blank" rel="noreferrer">WhatsApp</a></li>
+        </ul>
+      </div>
     </footer>
-
-    <script src="data.js?v=20260806-01"></script>
-    <script src="script.js?v=20260808-02"></script>
   </body>
 </html>
