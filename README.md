@@ -33,6 +33,7 @@ Liens directs utiles : `galerie.html?categorie=portrait`, `galerie.html#oeuvre-0
 | `js/visite.js` | Visionneuse et mode exposition |
 | `js/motion.js` | Apparitions, barre de progression, zoom au survol, boutons |
 | `js/cinema.js` | Scènes liées au défilement (accueil et À propos), avec GSAP et Lenis |
+| `js/salon.js` | « La transformation par l'art » : salon avant/après et choix du tableau accroché |
 | `js/toile.js` | « Prenez le pinceau » : toile de l'accueil où le visiteur peint et révèle un tableau |
 | `admin.js` | Espace artiste |
 | `styles.css` | Couleurs, typographies et espacements en variables CSS au début du fichier, puis les composants |
@@ -75,3 +76,8 @@ Si le système demande de réduire les animations, les scènes animées, le déf
 - Les couleurs du site (`:root` dans `styles.css`) sont inspirées des tableaux : nuit, océan, soleil, corail, rose, forêt, sur un fond de toile ivoire.
 - Les coups de pinceau (`CHAMASITE/web/touche-*.webp`) sont des détails des tableaux de Chaimae découpés par un masque de brosse. `outils/generer-images.py` les fabrique (liste `TOUCHES`), ainsi que les cinq couleurs de chaque tableau (`palette` dans `media.js`). Un tableau ajouté depuis l'espace artiste n'a pas de palette : elle est simplement masquée.
 - Les tableaux proposés dans « Prenez le pinceau » se choisissent dans `index.html`, attribut `data-peindre`.
+
+## Cadre et salon
+
+- Tous les tableaux portent le même cadre, noyer à filet doré, dessiné par `encadrer()` dans `outils/generer-images.py`. Les cadres réels des photos sont laissés de côté ; la photo d'origine reste visible dans la vue agrandie. Une œuvre ajoutée depuis l'espace artiste reçoit le même cadre à l'affichage (`framedImage` dans `script.js`).
+- Le salon avant/après utilise `CHAMASITE/salon-avant.png` : le script en tire le dessin au crayon et la zone du mur à colorer. Les tableaux proposés et la couleur du mur se règlent dans `index.html`, attribut `data-accrocher` (`oeuvre:couleur`). C'est un aperçu décoratif : la taille du tableau est approchée d'après son format.

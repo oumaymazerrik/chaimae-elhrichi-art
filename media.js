@@ -2,12 +2,16 @@
 const artMedia = {
  "CHAMASITE/oeuvre-01.jpeg": {
   "base": "CHAMASITE/web/oeuvre-01",
-  "w": 988,
-  "h": 1275,
+  "w": 1128,
+  "h": 1415,
   "widths": [
    480,
    800,
-   988
+   1128
+  ],
+  "cadre": [
+   0.0621,
+   0.0495
   ],
   "palette": [
    "#d1a141",
@@ -19,30 +23,37 @@ const artMedia = {
  },
  "CHAMASITE/oeuvre-02.jpeg": {
   "base": "CHAMASITE/web/oeuvre-02",
-  "w": 1295,
-  "h": 1578,
+  "w": 929,
+  "h": 1206,
   "widths": [
    480,
-   800,
-   1295
+   929
+  ],
+  "cadre": [
+   0.0624,
+   0.0481
   ],
   "palette": [
-   "#aeb061",
-   "#d7bb99",
-   "#8b6245",
-   "#fcf2c6",
-   "#4f3026"
+   "#afb04a",
+   "#e8d08f",
+   "#be6984",
+   "#916e58",
+   "#6f413d"
   ]
  },
  "CHAMASITE/oeuvre-03.jpeg": {
   "base": "CHAMASITE/web/oeuvre-03",
-  "w": 1534,
-  "h": 1498,
+  "w": 1722,
+  "h": 1686,
   "widths": [
    480,
    800,
    1200,
-   1534
+   1722
+  ],
+  "cadre": [
+   0.0546,
+   0.0558
   ],
   "palette": [
    "#af7f2f",
@@ -54,11 +65,16 @@ const artMedia = {
  },
  "CHAMASITE/oeuvre-04.jpeg": {
   "base": "CHAMASITE/web/oeuvre-04",
-  "w": 914,
-  "h": 565,
+  "w": 1004,
+  "h": 655,
   "widths": [
    480,
-   914
+   800,
+   1004
+  ],
+  "cadre": [
+   0.0448,
+   0.0687
   ],
   "palette": [
    "#c58949",
@@ -70,63 +86,79 @@ const artMedia = {
  },
  "CHAMASITE/oeuvre-05.jpeg": {
   "base": "CHAMASITE/web/oeuvre-05",
-  "w": 1054,
-  "h": 1247,
+  "w": 1097,
+  "h": 1294,
   "widths": [
    480,
    800,
-   1054
+   1097
+  ],
+  "cadre": [
+   0.0602,
+   0.051
   ],
   "palette": [
-   "#b0916b",
-   "#d4ba93",
-   "#846c50",
-   "#f0e9d7",
-   "#443c31"
+   "#c7a47a",
+   "#876d50",
+   "#e2d7c0",
+   "#53483b",
+   "#191513"
   ]
  },
  "CHAMASITE/oeuvre-06.jpeg": {
   "base": "CHAMASITE/web/oeuvre-06",
-  "w": 1247,
-  "h": 1253,
+  "w": 1315,
+  "h": 1311,
   "widths": [
    480,
    800,
-   1247
+   1315
+  ],
+  "cadre": [
+   0.0548,
+   0.0549
   ],
   "palette": [
-   "#db161b",
-   "#f64540",
-   "#8c2b27",
-   "#525f46",
-   "#283c26"
+   "#f23b3a",
+   "#b92523",
+   "#9e877d",
+   "#273c28",
+   "#56624a"
   ]
  },
  "CHAMASITE/oeuvre-07.jpeg": {
   "base": "CHAMASITE/web/oeuvre-07",
-  "w": 1249,
-  "h": 901,
+  "w": 1243,
+  "h": 897,
   "widths": [
    480,
    800,
-   1249
+   1243
+  ],
+  "cadre": [
+   0.0467,
+   0.0647
   ],
   "palette": [
-   "#166692",
-   "#1f4158",
-   "#5f95a6",
-   "#c7a988",
-   "#8f745e"
+   "#2c7da8",
+   "#1d455f",
+   "#cdaf8c",
+   "#6b9ba8",
+   "#987962"
   ]
  },
  "CHAMASITE/oeuvre-08.jpeg": {
   "base": "CHAMASITE/web/oeuvre-08",
-  "w": 1025,
-  "h": 1226,
+  "w": 1165,
+  "h": 1366,
   "widths": [
    480,
    800,
-   1025
+   1165
+  ],
+  "cadre": [
+   0.0601,
+   0.0512
   ],
   "palette": [
    "#866443",
@@ -138,12 +170,16 @@ const artMedia = {
  },
  "CHAMASITE/oeuvre-09.jpeg": {
   "base": "CHAMASITE/web/oeuvre-09",
-  "w": 1054,
-  "h": 1254,
+  "w": 1196,
+  "h": 1396,
   "widths": [
    480,
    800,
-   1054
+   1196
+  ],
+  "cadre": [
+   0.0594,
+   0.0509
   ],
   "palette": [
    "#5daac9",
@@ -155,12 +191,16 @@ const artMedia = {
  },
  "CHAMASITE/oeuvre-10.jpeg": {
   "base": "CHAMASITE/web/oeuvre-10",
-  "w": 1190,
-  "h": 1186,
+  "w": 1338,
+  "h": 1334,
   "widths": [
    480,
    800,
-   1190
+   1338
+  ],
+  "cadre": [
+   0.0553,
+   0.0555
   ],
   "palette": [
    "#c88951",
@@ -172,13 +212,17 @@ const artMedia = {
  },
  "CHAMASITE/oeuvre-11.jpeg": {
   "base": "CHAMASITE/web/oeuvre-11",
-  "w": 1522,
-  "h": 1517,
+  "w": 1710,
+  "h": 1705,
   "widths": [
    480,
    800,
    1200,
-   1522
+   1710
+  ],
+  "cadre": [
+   0.055,
+   0.0551
   ],
   "palette": [
    "#e3b21a",
@@ -190,47 +234,59 @@ const artMedia = {
  },
  "CHAMASITE/oeuvre-12.jpeg": {
   "base": "CHAMASITE/web/oeuvre-12",
-  "w": 1191,
-  "h": 1580,
+  "w": 1124,
+  "h": 1527,
   "widths": [
    480,
    800,
-   1191
+   1124
+  ],
+  "cadre": [
+   0.0641,
+   0.0472
   ],
   "palette": [
-   "#fdd376",
-   "#e67951",
-   "#367499",
-   "#955446",
-   "#80bfd5"
+   "#f07c51",
+   "#fed575",
+   "#2f759e",
+   "#975444",
+   "#2d4d6b"
   ]
  },
  "CHAMASITE/oeuvre-15.jpeg": {
   "base": "CHAMASITE/web/oeuvre-15",
-  "w": 1255,
-  "h": 986,
+  "w": 1304,
+  "h": 1037,
   "widths": [
    480,
    800,
-   1255
+   1304
+  ],
+  "cadre": [
+   0.0491,
+   0.0617
   ],
   "palette": [
-   "#338abc",
-   "#e77e3f",
-   "#e4c26b",
-   "#a57b40",
-   "#6aa5bc"
+   "#348abc",
+   "#e77e3e",
+   "#fbd366",
+   "#a17c4b",
+   "#613a4d"
   ]
  },
  "CHAMASITE/oeuvre-16.jpeg": {
   "base": "CHAMASITE/web/oeuvre-16",
-  "w": 1586,
-  "h": 1556,
+  "w": 1780,
+  "h": 1750,
   "widths": [
    480,
    800,
    1200,
-   1586
+   1780
+  ],
+  "cadre": [
+   0.0545,
+   0.0554
   ],
   "palette": [
    "#3e839c",
@@ -268,8 +324,8 @@ const artMedia = {
    896
   ]
  },
- "CHAMASITE/salon-apres.png": {
-  "base": "CHAMASITE/web/salon-apres",
+ "esquisse": {
+  "base": "CHAMASITE/web/salon-esquisse",
   "w": 896,
   "h": 1195,
   "widths": [

@@ -136,8 +136,11 @@ function setupPainting() {
     }
     if (id !== run) return;
     image = next;
+    frame.style.setProperty("--fond", `url("${next.src}")`);
+    frame.style.setProperty("--cx", `${media.cadre[0] * 100}%`);
+    frame.style.setProperty("--cy", `${media.cadre[1] * 100}%`);
     frame.querySelector(".peindre-esquisse")?.remove();
-    frame.prepend(next);
+    frame.querySelector(".peindre-papier").after(next);
     pattern = ctx.createPattern(image, "no-repeat");
     pattern.setTransform(new DOMMatrix().scale(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight));
     // Quelques premiers gestes montrent ce que fait la toile.
@@ -161,7 +164,7 @@ function setupPainting() {
       if (last && Math.hypot(p.x - last.x, p.y - last.y) > 3) stroke(last.x, last.y, p.x, p.y, brush());
       if (!last || Math.hypot(p.x - last.x, p.y - last.y) > 3) last = p;
     }
-    if (covered.size > grid * grid * 0.72) finish();
+    if (covered.size > grid * grid * 0.6) finish();
   });
   ["pointerleave", "pointercancel", "pointerup"].forEach((type) => canvas.addEventListener(type, () => (last = null)));
 

@@ -72,7 +72,7 @@ function artworkSlug(art) {
 }
 
 function artworkRatio(art) {
-  const media = artMedia[art.image] || art;
+  const media = artMedia[art.image] || framedSize(art) || art;
   return media.w && media.h ? media.w / media.h : 1;
 }
 
@@ -84,16 +84,42 @@ function artworkCm(art) {
   return { w: area / h, h };
 }
 
-function imageAttributes(image, sizes) {
-  const media = artMedia[image];
-  if (!media) return `src="${esc(image)}"`;
+/* Le cadre commun est déjà dans les images de CHAMASITE/web. Les œuvres ajoutées depuis
+   l'espace artiste reçoivent le même cadre ici, dessiné autour de leur photo. */
+function framedSize(art) {
+  if (!art.w || !art.h || !String(art.image).startsWith("data:")) return null;
+  const e = Math.round(Math.sqrt(art.w * art.h) * 0.062);
+  return { e, w: art.w + 2 * e, h: art.h + 2 * e };
+}
+
+const framedImages = new Map();
+function framedImage(art) {
+  const size = framedSize(art);
+  if (!size) return art.image;
+  if (!framedImages.has(art.image)) {
+    const { e, w, h } = size;
+    const wood = [[0, "#332014"], [0.04, "#73462d"], [0.12, "#5c3824"], [0.3, "#42281a"], [0.5, "#573522"], [0.7, "#6d422a"], [0.8, "#4a2d1d"], [0.84, "#251610"], [0.85, "#a88648"], [0.9, "#f0c878"], [1, "#8d6f3c"]]
+      .map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`)
+      .join("");
+    const side = (id, x1, y1, x2, y2, points, shade) =>
+      `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${wood}</linearGradient><path d="M${points}Z" fill="url(#${id})"/><path d="M${points}Z" fill="#000" opacity="${shade}"/>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#2b1a11"/><image href="${esc(art.image)}" x="${e}" y="${e}" width="${art.w}" height="${art.h}" preserveAspectRatio="none"/>${side("a", 0, 0, 0, e, `0 0H${w}L${w - e} ${e}H${e}`, 0)}${side("b", 0, h, 0, h - e, `0 ${h}H${w}L${w - e} ${h - e}H${e}`, 0.16)}${side("c", 0, 0, e, 0, `0 0L${e} ${e}V${h - e}L0 ${h}`, 0.05)}${side("d", w, 0, w - e, 0, `${w} 0L${w - e} ${e}V${h - e}L${w} ${h}`, 0.1)}</svg>`;
+    framedImages.set(art.image, URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
+  }
+  return framedImages.get(art.image);
+}
+
+function imageAttributes(art, sizes) {
+  const media = artMedia[art.image];
+  if (!media) return `src="${esc(framedImage(art))}"`;
   const file = (w) => `${media.base}-${w}.webp`;
   return `src="${file(media.widths[1] ?? media.widths[0])}" srcset="${media.widths.map((w) => `${file(w)} ${w}w`).join(", ")}" sizes="${sizes}" width="${media.w}" height="${media.h}"`;
 }
 
 function artworkImage(art, sizes = "50vw", { alt = `${art.title}, peinture de Chaimae Elhrichi`, eager = false } = {}) {
-  const dims = !artMedia[art.image] && art.w ? ` width="${art.w}" height="${art.h}"` : "";
-  return `<img ${imageAttributes(art.image, sizes)}${dims} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+  const own = artMedia[art.image] ? null : framedSize(art);
+  const dims = own ? ` width="${own.w}" height="${own.h}"` : "";
+  return `<img ${imageAttributes(art, sizes)}${dims} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
 }
 
 /* Les anciennes versions identifiaient les œuvres ajoutées par leur image encodée. */
@@ -876,18 +902,6 @@ function setupArtistVideo() {
   });
 }
 
-function setupTransformationSlider() {
-  document.querySelectorAll("[data-transform-slider]").forEach((slider) => {
-    const range = slider.querySelector("input");
-    const update = () => {
-      slider.style.setProperty("--split", `${range.value}%`);
-      range.setAttribute("aria-valuetext", `${100 - range.value} % avec le tableau`);
-    };
-    range.addEventListener("input", update);
-    update();
-  });
-}
-
 /* Toute image portant data-oeuvre ouvre la visionneuse. */
 function setupArtworkLinks() {
   document.addEventListener("click", (event) => {
@@ -914,4 +928,3 @@ setupAccount();
 setupFavoriteButtons();
 setupArtworkLinks();
 setupArtistVideo();
-setupTransformationSlider();

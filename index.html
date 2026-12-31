@@ -31,17 +31,18 @@
         c.dataset.theme = d === "dark" ? "dark" : "light";
       })(document.documentElement);
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261229-2" />
+    <link rel="stylesheet" href="styles.css?v=20261230-1" />
     <script defer src="js/vendor/gsap.min.js"></script>
     <script defer src="js/vendor/ScrollTrigger.min.js"></script>
     <script defer src="js/vendor/lenis.min.js"></script>
-    <script defer src="data.js?v=20261229-2"></script>
-    <script defer src="media.js?v=20261229-2"></script>
-    <script defer src="script.js?v=20261229-2"></script>
-    <script defer src="js/motion.js?v=20261229-2"></script>
-    <script defer src="js/visite.js?v=20261229-2"></script>
-    <script defer src="js/toile.js?v=20261229-2"></script>
-    <script defer src="js/cinema.js?v=20261229-2"></script>
+    <script defer src="data.js?v=20261230-1"></script>
+    <script defer src="media.js?v=20261230-1"></script>
+    <script defer src="script.js?v=20261230-1"></script>
+    <script defer src="js/motion.js?v=20261230-1"></script>
+    <script defer src="js/visite.js?v=20261230-1"></script>
+    <script defer src="js/toile.js?v=20261230-1"></script>
+    <script defer src="js/salon.js?v=20261230-1"></script>
+    <script defer src="js/cinema.js?v=20261230-1"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -94,11 +95,11 @@
             <img src="CHAMASITE/web/hero-lion-640.webp" srcset="CHAMASITE/web/hero-lion-480.webp 480w, CHAMASITE/web/hero-lion-640.webp 640w, CHAMASITE/web/hero-lion-800.webp 800w, CHAMASITE/web/hero-lion-965.webp 965w" sizes="(max-width: 767px) 86vw, min(72vh, 60vw)" width="965" height="1162" alt="Le Roi du Silence, tête de lion peinte sur fond noir par Chaimae Elhrichi" fetchpriority="high" />
           </div>
           <div class="plan satellite satellite-g" data-profondeur="58">
-            <a class="toile" href="galerie.html#oeuvre-01" data-oeuvre="CHAMASITE/oeuvre-01.jpeg"><img src="CHAMASITE/web/oeuvre-01-800.webp" srcset="CHAMASITE/web/oeuvre-01-480.webp 480w, CHAMASITE/web/oeuvre-01-800.webp 800w, CHAMASITE/web/oeuvre-01-988.webp 988w" sizes="(max-width: 767px) 21vw, 15vw" width="988" height="1275" alt="Éclosion de l'Âme, voir le tableau" loading="lazy" decoding="async" /></a>
+            <a class="toile" href="galerie.html#oeuvre-01" data-oeuvre="CHAMASITE/oeuvre-01.jpeg"><img src="CHAMASITE/web/oeuvre-01-800.webp" srcset="CHAMASITE/web/oeuvre-01-480.webp 480w, CHAMASITE/web/oeuvre-01-800.webp 800w, CHAMASITE/web/oeuvre-01-1128.webp 1128w" sizes="(max-width: 767px) 21vw, 15vw" width="1128" height="1415" alt="Éclosion de l'Âme, voir le tableau" loading="lazy" decoding="async" /></a>
             <div class="cartel"><p class="titre-oeuvre">Éclosion de l'Âme</p><p>Acrylique sur toile</p></div>
           </div>
           <div class="plan satellite satellite-d" data-profondeur="-40">
-            <a class="toile" href="galerie.html#oeuvre-15" data-oeuvre="CHAMASITE/oeuvre-15.jpeg"><img src="CHAMASITE/web/oeuvre-15-800.webp" srcset="CHAMASITE/web/oeuvre-15-480.webp 480w, CHAMASITE/web/oeuvre-15-800.webp 800w, CHAMASITE/web/oeuvre-15-1255.webp 1255w" sizes="20vw" width="1255" height="986" alt="L'Autre Monde, voir le tableau" loading="lazy" decoding="async" /></a>
+            <a class="toile" href="galerie.html#oeuvre-15" data-oeuvre="CHAMASITE/oeuvre-15.jpeg"><img src="CHAMASITE/web/oeuvre-15-800.webp" srcset="CHAMASITE/web/oeuvre-15-480.webp 480w, CHAMASITE/web/oeuvre-15-800.webp 800w, CHAMASITE/web/oeuvre-15-1304.webp 1304w" sizes="20vw" width="1304" height="1037" alt="L'Autre Monde, voir le tableau" loading="lazy" decoding="async" /></a>
             <div class="cartel"><p class="titre-oeuvre">L'Autre Monde</p><p>Acrylique sur toile</p></div>
           </div>
         </div>
@@ -156,23 +157,38 @@
             </div>
           </div>
           <div class="peindre-toile" data-liste>
+            <div class="peindre-papier"></div>
             <canvas aria-hidden="true"></canvas>
             <div class="cartel-papier" role="status"></div>
           </div>
         </section>
 
         <section class="comparaison" aria-labelledby="comparaison-titre">
+          <span class="touche couchant" data-reveal="trait" aria-hidden="true"></span>
+          <span class="touche flammes" data-reveal="trait" aria-hidden="true"></span>
           <div class="comparaison-texte">
             <h2 id="comparaison-titre" data-reveal="mots">La transformation par l'art.</h2>
-            <p data-reveal>Un tableau ne remplit pas seulement un mur : il change la lumière, l'équilibre et la présence d'une pièce.</p>
+            <p data-reveal>Un tableau ne remplit pas seulement un mur : il change la lumière, l'équilibre et la présence d'une pièce. Faites glisser le pinceau.</p>
+            <div class="accrocher" data-accrocher="oeuvre-04:a9cbe2 oeuvre-15:f9cf62 oeuvre-01:f5b9bb oeuvre-12:f4a27c oeuvre-07:8ecbd6" hidden>
+              <p id="accrocher-titre">Accrocher un tableau</p>
+              <div class="accrocher-choix" role="group" aria-labelledby="accrocher-titre"></div>
+              <button class="lien" type="button" data-oeuvre="CHAMASITE/oeuvre-04.jpeg">Voir « Les Sommets Dorés »</button>
+            </div>
           </div>
-          <div class="compare" data-transform-slider style="--split: 50%">
-            <img src="CHAMASITE/web/salon-avant-896.webp" srcset="CHAMASITE/web/salon-avant-480.webp 480w, CHAMASITE/web/salon-avant-896.webp 896w" sizes="(max-width: 767px) 100vw, 48vw" width="896" height="1195" alt="Salon au mur nu" loading="lazy" decoding="async" />
-            <img src="CHAMASITE/web/salon-apres-896.webp" srcset="CHAMASITE/web/salon-apres-480.webp 480w, CHAMASITE/web/salon-apres-896.webp 896w" sizes="(max-width: 767px) 100vw, 48vw" width="896" height="1195" alt="Le même salon avec Les Sommets Dorés accroché au-dessus du canapé" class="apres" loading="lazy" decoding="async" />
+          <div class="compare" data-salon>
+            <div class="compare-scene">
+              <div class="compare-plan"><img src="CHAMASITE/web/salon-esquisse-896.webp" srcset="CHAMASITE/web/salon-esquisse-480.webp 480w, CHAMASITE/web/salon-esquisse-896.webp 896w" sizes="(max-width: 767px) 100vw, 55vw" width="896" height="1195" alt="Le salon sans tableau, dessiné au crayon" loading="lazy" decoding="async" /></div>
+              <div class="compare-plan apres">
+                <img src="CHAMASITE/web/salon-avant-896.webp" srcset="CHAMASITE/web/salon-avant-480.webp 480w, CHAMASITE/web/salon-avant-896.webp 896w" sizes="(max-width: 767px) 100vw, 55vw" width="896" height="1195" alt="" loading="lazy" decoding="async" />
+                <span class="mur-peint"></span>
+                <img src="CHAMASITE/web/oeuvre-04-800.webp" srcset="CHAMASITE/web/oeuvre-04-480.webp 480w, CHAMASITE/web/oeuvre-04-800.webp 800w, CHAMASITE/web/oeuvre-04-1004.webp 1004w" sizes="(max-width: 767px) 55vw, 30vw" width="1004" height="655" alt="Les Sommets Dorés accroché au-dessus du canapé" class="accroche-salon" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <span class="compare-trait" aria-hidden="true"></span>
             <span class="compare-nom g" aria-hidden="true">Avant</span>
             <span class="compare-nom d" aria-hidden="true">Après</span>
-            <span class="compare-ligne" aria-hidden="true"></span>
-            <input type="range" min="12" max="88" value="50" aria-label="Comparer le salon avant et après" />
+            <span class="compare-pinceau" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5c-3.6 1.6-7.300 4.800-9.700 8.200l2 2c3.500-2.300 6.600-6 8.200-9.700z"/><path d="M10.200 12.600c-2.300 0-3.600 1.400-3.900 3.300-.3 1.800-1.200 2.800-2.800 3.200 1.300.9 2.900 1.300 4.400 1.200 2.600-.2 4.300-1.900 4.200-4.500z" fill="currentColor"/></svg></span>
+            <input type="range" min="4" max="96" value="38" aria-label="Comparer le salon avant et après" />
           </div>
         </section>
 

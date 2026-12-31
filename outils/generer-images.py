@@ -10,6 +10,8 @@ aussi media.js, que le site utilise pour connaître les dimensions.
 Pour une nouvelle œuvre : ajouter sa photo dans CHAMASITE, puis une ligne dans
 COINS (haut-gauche, haut-droite, bas-droite, bas-gauche, en pixels de la photo).
 Sans ligne dans COINS, la photo entière est utilisée.
+Le cadre visible sur certaines photos est laissé hors des coins : le même cadre de noyer
+à filet doré est ensuite posé autour de chaque toile (fonction encadrer).
 """
 
 import json
@@ -18,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from math import dist
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "CHAMASITE"
@@ -27,22 +29,28 @@ LARGEURS = (480, 800, 1200)
 
 COINS = {
     "oeuvre-01": [(0, 0), (1001, 0), (988, 1277), (14, 1273)],
-    "oeuvre-02": [(3, 10), (1303, 10), (1291, 1596), (2, 1580)],
+    "oeuvre-02": [(242, 255), (1055, 253), (1052, 1345), (240, 1343)],
     "oeuvre-03": [(45, 0), (1565, 0), (1555, 1514), (8, 1481)],
     "oeuvre-04": [(27, 390), (931, 372), (932, 961), (9, 930)],
-    "oeuvre-05": [(4, 23), (1074, 9), (1053, 1276), (15, 1250)],
-    "oeuvre-06": [(0, 7), (1266, 5), (1249, 1258), (21, 1260)],
-    "oeuvre-07": [(7, 28), (1278, 10), (1265, 918), (38, 921)],
+    "oeuvre-05": [(46, 66), (1027, 55), (1008, 1236), (59, 1208)],
+    "oeuvre-06": [(37, 52), (1231, 48), (1210, 1218), (62, 1216)],
+    "oeuvre-07": [(69, 87), (1214, 69), (1204, 859), (95, 859)],
     "oeuvre-08": [(8, 17), (1040, 10), (1053, 1230), (36, 1249)],
     "oeuvre-09": [(22, 7), (1073, 17), (1063, 1261), (6, 1270)],
     "oeuvre-10": [(25, 47), (1218, 34), (1210, 1229), (24, 1224)],
     "oeuvre-11": [(54, 35), (1558, 53), (1565, 1564), (25, 1557)],
-    "oeuvre-12": [(1, 6), (1219, 23), (1174, 1596), (11, 1593)],
-    "oeuvre-15": [(14, 5), (1277, 14), (1254, 1005), (7, 986)],
+    "oeuvre-12": [(111, 119), (1112, 127), (1077, 1507), (118, 1504)],
+    "oeuvre-15": [(53, 45), (1235, 55), (1218, 971), (48, 947)],
     "oeuvre-16": [(0, 18), (1574, 16), (1597, 1573), (0, 1573)],
 }
-# Toile du lion sans son cadre, pour l'ouverture de la page d'accueil.
-HERO = ("oeuvre-05", [(46, 66), (1027, 55), (1008, 1236), (59, 1208)])
+# Toile du lion, pour l'ouverture de la page d'accueil.
+HERO = "oeuvre-05"
+# Zone de photo dans laquelle les fractions de TOUCHES sont exprimées, quand elle dépasse la toile.
+COINS_TOUCHES = {
+    "oeuvre-07": [(7, 28), (1278, 10), (1265, 918), (38, 921)],
+    "oeuvre-12": [(1, 6), (1219, 23), (1174, 1596), (11, 1593)],
+    "oeuvre-15": [(14, 5), (1277, 14), (1254, 1005), (7, 986)],
+}
 
 # Coups de pinceau : une matière prélevée dans une toile (centre x, centre y, largeur, en fractions).
 TOUCHES = {
@@ -133,7 +141,7 @@ def coup_de_pinceau(graine, l=1100, h=300):
 
 
 def exporter_touche(graine, nom, oeuvre, cx, cy, part):
-    toile = redresser(Image.open(SOURCE / f"{oeuvre}.jpeg").convert("RGB"), COINS[oeuvre])
+    toile = redresser(Image.open(SOURCE / f"{oeuvre}.jpeg").convert("RGB"), {**COINS, **COINS_TOUCHES}[oeuvre])
     l = round(toile.width * part)
     h = round(l * 300 / 1100)
     x = min(max(0, round(toile.width * cx - l / 2)), toile.width - l)
@@ -176,11 +184,125 @@ def detourer(image):
     return copie
 
 
+def baguette(longueur, epaisseur, lumiere, alea):
+    """Une baguette de noyer vue de face, bord extérieur en haut, filet doré en bas."""
+    # Relief : arête claire, gorge sombre, arrondi, puis filet doré.
+    points = [(0, 0.55), (0.04, 1.25), (0.12, 1.0), (0.3, 0.72), (0.5, 0.95), (0.7, 1.18), (0.8, 0.8), (0.835, 0.4)]
+    profil = Image.new("RGB", (1, epaisseur))
+    for y in range(epaisseur):
+        u = y / epaisseur
+        if u >= 0.84:
+            v = (u - 0.84) / 0.16
+            ton = (0.72 + 0.5 * (1 - abs(2 * v - 0.8))) * (0.75 + 0.25 * lumiere)
+            couleur = (205, 163, 88)
+        else:
+            k = max(i for i, p in enumerate(points) if p[0] <= u)
+            (u0, a), (u1, b) = points[k], points[min(k + 1, len(points) - 1)]
+            ton = (a + (b - a) * (u - u0) / ((u1 - u0) or 1)) * lumiere
+            couleur = (92, 56, 36)
+        profil.putpixel((0, y), tuple(min(255, round(c * ton)) for c in couleur))
+    bois = profil.resize((longueur, epaisseur))
+    # Veines : un bruit très étiré dans le sens du bois.
+    veines = Image.new("L", (longueur // 40 + 2, epaisseur))
+    veines.putdata([alea.randint(168, 255) for _ in range(veines.width * veines.height)])
+    veines = veines.resize((longueur, epaisseur), Image.Resampling.BICUBIC)
+    veines.paste(255, (0, round(epaisseur * 0.84), longueur, epaisseur))
+    return ImageChops.multiply(bois, Image.merge("RGB", [veines] * 3))
+
+
+def encadrer(toile):
+    """Pose autour de la toile le cadre commun à tous les tableaux. La peinture n'est pas recouverte."""
+    e = round((toile.width * toile.height) ** 0.5 * 0.062)
+    l, h = toile.width + 2 * e, toile.height + 2 * e
+    alea = random.Random(7)
+    image = Image.new("RGB", (l, h))
+    image.paste(toile, (e, e))
+    # Ombre fine du cadre sur le haut et la gauche de la toile.
+    ombre = Image.new("L", toile.size, 0)
+    ImageDraw.Draw(ombre).rectangle((0, 0, *toile.size), outline=150, width=max(2, e // 14))
+    ombre = ombre.filter(ImageFilter.GaussianBlur(e / 12))
+    image.paste((10, 8, 6), (e, e), ombre)
+    haut, bas = baguette(l, e, 1.12, alea), baguette(l, e, 0.86, alea).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    gauche = baguette(h, e, 1.0, alea).transpose(Image.Transpose.TRANSPOSE)
+    droite = baguette(h, e, 0.92, alea).transpose(Image.Transpose.TRANSPOSE).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    for cote, position, onglet in (
+        (haut, (0, 0), [(0, 0), (l, 0), (l - e, e), (e, e)]),
+        (bas, (0, h - e), [(e, 0), (l - e, 0), (l, e), (0, e)]),
+        (gauche, (0, 0), [(0, 0), (e, e), (e, h - e), (0, h)]),
+        (droite, (l - e, 0), [(e, 0), (e, h), (0, h - e), (0, e)]),
+    ):
+        grand = Image.new("L", cote.size, 0)
+        ImageDraw.Draw(grand).polygon(onglet, fill=255)
+        image.paste(cote, position, grand)
+    trait = ImageDraw.Draw(image)
+    for a, b in (((0, 0), (e, e)), ((l, 0), (l - e, e)), ((0, h), (e, h - e)), ((l, h), (l - e, h - e))):
+        trait.line((a, b), fill=(38, 22, 14), width=max(1, e // 40))
+    return image, e
+
+
+def exporter_salon():
+    """Le salon « avant » en dessin au crayon, son mur à repeindre et les bords peints de la scène."""
+    salon = Image.open(SOURCE / "salon-avant.png").convert("RGB")
+    l, h = salon.size
+    gris = ImageOps.grayscale(salon)
+    contours = ImageChops.subtract(gris.filter(ImageFilter.GaussianBlur(7)), gris, scale=0.42)
+    fins = ImageChops.subtract(gris.filter(ImageFilter.GaussianBlur(1.6)), gris, scale=0.3)
+    crayon = ImageOps.invert(ImageChops.lighter(contours, fins))
+    crayon = ImageChops.multiply(crayon, gris.point(lambda v: min(255, 196 + v // 3)))
+    medias = {"esquisse": exporter(ImageOps.colorize(crayon, "#1d3046", "#fbf8f0"), "salon-esquisse", 60)}
+
+    # Mur : tout ce qui est derrière les meubles, les lampes, les fleurs et le rideau.
+    f = l / 790
+    mur = Image.new("L", (l, h), 0)
+    d = ImageDraw.Draw(mur)
+    p = lambda *xy: [(x * f, y * f) for x, y in xy]
+    d.polygon(p((8, 147), (748, 147), (742, 520), (742, 672), (722, 690), (722, 634), (712, 583), (669, 583), (662, 634), (662, 690), (603, 690), (594, 672), (575, 662), (508, 656), (298, 660), (232, 660), (190, 690), (154, 690), (165, 632), (158, 583), (117, 583), (110, 632), (110, 690), (84, 604), (8, 540)), fill=255)
+    vif = salon.convert("HSV").getchannel("S").point(lambda v: 255 if v > 95 else 0).filter(ImageFilter.MaxFilter(3))
+    fleurs = Image.new("L", (l, h), 0)
+    fleurs.paste(vif.crop((0, round(530 * f), round(110 * f), round(700 * f))), (0, round(530 * f)))
+    coussins = Image.new("L", (l, h), 0)
+    zone = (round(200 * f), round(640 * f), round(620 * f), round(700 * f))
+    coussins.paste(vif.crop(zone), zone[:2])
+    mur = ImageChops.subtract(ImageChops.subtract(mur, fleurs), coussins).filter(ImageFilter.GaussianBlur(1.2))
+    masque = Image.new("RGBA", (l, h))
+    masque.putalpha(mur)
+    masque.save(SORTIE / "salon-mur.webp", quality=40, alpha_quality=80, method=5)
+
+    # Contour de la scène : de larges passages de brosse, pleins au centre.
+    forme = Image.new("L", (900, 990), 0)
+    for i in range(8):
+        passage = coup_de_pinceau(40 + i, 1100, 300).resize((900, 210))
+        if i % 2:
+            passage = passage.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        haut = round(-14 + i * 114)
+        forme.paste(255, (0, haut), passage)
+    ImageDraw.Draw(forme).rectangle((70, 40, 830, 950), fill=255)
+    # Limite entre l'avant et l'après, et trait chargé de peinture posé dessus.
+    alea = random.Random(5)
+    bord = Image.new("L", (280, 1000), 0)
+    d = ImageDraw.Draw(bord)
+    for _ in range(620):
+        y = alea.uniform(-4, 1004)
+        d.line((alea.uniform(70, 190), y, 280, y + alea.uniform(-3, 3)), fill=alea.randint(215, 255), width=alea.choice((2, 3, 4)))
+    d.rectangle((190, 0, 280, 1000), fill=255)
+    lame = coup_de_pinceau(23).resize((1000, 190)).transpose(Image.Transpose.ROTATE_270)
+    for nom, alpha in (("salon-forme", forme), ("salon-bord", bord), ("salon-trait", lame)):
+        image = Image.new("RGBA", alpha.size)
+        image.putalpha(alpha)
+        image.save(SORTIE / f"{nom}.webp", quality=40, alpha_quality=50, method=5)
+    return medias
+
+
 def traiter(fichier):
     image = Image.open(fichier).convert("RGB")
     if fichier.stem in COINS:
         image = redresser(image, COINS[fichier.stem])
-    return f"CHAMASITE/{fichier.name}", {**exporter(image, fichier.stem), "palette": palette(image)}
+    encadree, epaisseur = encadrer(image)
+    return f"CHAMASITE/{fichier.name}", {
+        **exporter(encadree, fichier.stem),
+        "cadre": [round(epaisseur / encadree.width, 4), round(epaisseur / encadree.height, 4)],
+        "palette": palette(image),
+    }
 
 
 def main():
@@ -189,16 +311,15 @@ def main():
     fichiers = [f for f in sorted(SOURCE.glob("oeuvre-*.*")) if f.stem not in ("oeuvre-13", "oeuvre-14")]
     with ThreadPoolExecutor() as groupe:
         medias = dict(groupe.map(traiter, fichiers))
-    nom, coins = HERO
-    lion = redresser(Image.open(SOURCE / f"{nom}.jpeg").convert("RGB"), coins)
+    lion = redresser(Image.open(SOURCE / f"{HERO}.jpeg").convert("RGB"), COINS[HERO])
     medias["hero"] = exporter(detourer(lion), "hero-lion", 62, (480, 640, 800))
     exporter_touches()
     # Détail signé, montré sur la page À propos.
     toile = redresser(Image.open(SOURCE / "oeuvre-03.jpeg").convert("RGB"), COINS["oeuvre-03"])
     l, h = toile.size
     medias["signature"] = exporter(toile.crop((round(l * 0.62), round(h * 0.72), round(l * 0.985), round(h * 0.985))), "signature", 84)
-    for piece in ("salon-avant", "salon-apres"):
-        medias[f"CHAMASITE/{piece}.png"] = exporter(Image.open(SOURCE / f"{piece}.png").convert("RGB"), piece)
+    medias["CHAMASITE/salon-avant.png"] = exporter(Image.open(SOURCE / "salon-avant.png").convert("RGB"), "salon-avant")
+    medias.update(exporter_salon())
     (RACINE / "media.js").write_text(
         "// Fichier généré par outils/generer-images.py\nconst artMedia = "
         + json.dumps(medias, ensure_ascii=False, indent=1)

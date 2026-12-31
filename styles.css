@@ -1136,76 +1136,122 @@ button {
 }
 
 .comparaison {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--e4) var(--e3);
-  align-items: start;
+  align-items: center;
   padding: var(--e6) var(--marge);
+  overflow: clip;
 }
 .comparaison-texte {
-  grid-column: 1 / 6;
+  grid-column: 1 / 5;
   display: grid;
   gap: var(--e3);
-  position: sticky;
-  top: 22svh;
 }
-.comparaison-texte p {
-  max-width: 26rem;
+.comparaison > .touche {
+  position: absolute;
+  width: 58vw;
 }
+.comparaison > .touche.couchant {
+  right: -14vw;
+  top: 3%;
+  rotate: -9deg;
+}
+.comparaison > .touche.flammes {
+  right: 6vw;
+  bottom: 1%;
+  rotate: -5deg;
+}
+/* Avant : le salon au crayon. Après : la peinture, posée d'un large coup de brosse. */
 .compare {
-  grid-column: 7 / 13;
+  --teinte: #a9cbe2;
+  grid-column: 5 / 13;
+  justify-self: end;
   position: relative;
-  aspect-ratio: 896 / 1195;
-  max-height: 92svh;
-  width: 100%;
-  overflow: hidden;
-  touch-action: pan-y;
+  width: min(100%, 84svh);
+  aspect-ratio: 896 / 985;
+  container-type: inline-size;
 }
-.compare img {
+.compare-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fbf8f0;
+  mask: url("CHAMASITE/web/salon-forme.webp") center / 100% 100%;
+}
+.compare-plan {
+  position: absolute;
+  inset: -6.1% 0 auto;
+  aspect-ratio: 896 / 1195;
+}
+.compare-plan > img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 .compare .apres {
-  clip-path: inset(0 0 0 var(--split, 50%));
+  isolation: isolate;
+  mask: url("CHAMASITE/web/salon-bord.webp") calc((var(--split, 38) - 10) * 1cqw) 0 / 14cqw 100% no-repeat,
+    linear-gradient(#000, #000) calc((var(--split, 38) + 3.8) * 1cqw) 0 / 100% 100% no-repeat;
+}
+.compare .mur-peint {
+  position: absolute;
+  inset: 0;
+  background: var(--teinte);
+  mask: url("CHAMASITE/web/salon-mur.webp") center / 100% 100%;
+  mix-blend-mode: multiply;
+}
+.compare .accroche-salon {
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  top: 40%;
+  width: calc(var(--l, 120) * 0.437%);
+  height: auto;
+  transform: translate(-50%, -50%);
+  box-shadow: 0.5cqw 1cqw 1cqw rgb(10 14 20 / 0.45), 1cqw 2.6cqw 4cqw rgb(10 14 20 / 0.35);
+}
+.compare-trait {
+  position: absolute;
+  inset: -3% auto -3% calc((var(--split, 38) - 4.5) * 1cqw);
+  width: 9cqw;
+  background: var(--charge, linear-gradient(90deg, #14304a, #1f6a98 30%, #a9cbe2 45%, #f2b632 62%, #e97150));
+  mask: url("CHAMASITE/web/salon-trait.webp") center / 100% 100%;
+  pointer-events: none;
+}
+.compare-pinceau {
+  position: absolute;
+  left: calc(var(--split, 38) * 1cqw);
+  top: 62%;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--encre-bleue);
+  color: var(--soleil);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.compare-pinceau svg {
+  width: 1.9rem;
+  height: 1.9rem;
 }
 .compare-nom {
   position: absolute;
-  top: 1.25rem;
-  padding: 0.3rem 0.8rem;
-  background: var(--noir);
-  color: var(--ivoire);
-  font-size: var(--t-petit);
+  top: 3.5%;
+  color: var(--encre-bleue);
+  font: italic 500 clamp(1.6rem, 5cqw, 2.6rem) / 1 var(--serif);
+  pointer-events: none;
+  transition: opacity 0.4s;
 }
 .compare-nom.g {
-  left: 1.25rem;
+  left: 8%;
 }
 .compare-nom.d {
-  right: 1.25rem;
-}
-.compare-ligne {
-  position: absolute;
-  inset: 0 auto 0 var(--split, 50%);
-  width: 1px;
-  background: var(--ivoire);
-  pointer-events: none;
-}
-.compare-ligne::after {
-  content: "‹ ›";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: var(--ivoire);
-  color: var(--noir);
-  font: 500 1.4rem/1 var(--serif);
-  transform: translate(-50%, -50%);
+  right: 8%;
 }
 .compare input {
   position: absolute;
@@ -1215,10 +1261,43 @@ button {
   margin: 0;
   opacity: 0;
   cursor: ew-resize;
+  touch-action: pan-y;
 }
-.compare:focus-within {
-  outline: 2px solid var(--accent);
+.compare:has(input:focus-visible) .compare-pinceau {
+  outline: 3px solid var(--encre-bleue);
   outline-offset: 4px;
+}
+.accrocher {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+}
+.accrocher-choix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.accrocher-choix button {
+  display: grid;
+  place-items: center;
+  width: 3.9rem;
+  height: 4.4rem;
+  border-bottom: 3px solid transparent;
+}
+.accrocher-choix img {
+  width: auto;
+  height: auto;
+  max-width: 3.7rem;
+  max-height: 3.7rem;
+  transition: transform var(--moyen) var(--sortie);
+}
+.accrocher-choix button:hover img,
+.accrocher-choix [aria-pressed="true"] img {
+  transform: translateY(-4px);
+}
+.accrocher-choix [aria-pressed="true"] {
+  border-color: var(--encre);
 }
 
 .salles {
@@ -1466,12 +1545,16 @@ button {
     margin-right: 14%;
     margin-left: calc(var(--marge) * -1);
   }
-  .comparaison-texte {
-    position: static;
-  }
   .compare {
-    margin-inline: calc(var(--marge) * -1);
-    width: auto;
+    justify-self: center;
+    width: min(100% + var(--marge), 84svh);
+    margin-inline: calc(var(--marge) / -2);
+  }
+  .comparaison > .touche {
+    width: 110vw;
+  }
+  .comparaison > .touche.couchant {
+    display: none;
   }
   .etapes {
     grid-template-columns: 1fr;
@@ -2629,7 +2712,7 @@ dialog {
 .tableau img {
   width: 3.25rem;
   height: 3.25rem;
-  object-fit: cover;
+  object-fit: contain;
 }
 .tableau .titre-oeuvre {
   font-size: 1.25rem;
@@ -2856,7 +2939,7 @@ dialog {
 .resultat img {
   width: 5rem;
   height: 5rem;
-  object-fit: cover;
+  object-fit: contain;
 }
 .resultat:hover .titre-oeuvre {
   text-decoration: underline;
@@ -3134,7 +3217,7 @@ dialog {
 .peindre-choix img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .peindre-choix [aria-pressed="true"] {
   border-color: var(--encre);
@@ -3145,11 +3228,18 @@ dialog {
   position: relative;
   width: min(100%, calc(78svh * var(--r, 1.27)));
   aspect-ratio: var(--r, 1.27);
-  background: #fbf9f3 url("CHAMASITE/web/papier.png");
+  background: var(--fond, #5c3824) center / 100% 100%;
   box-shadow: 0 2px 3px rgb(19 38 58 / 0.3), 0 34px 60px -22px rgb(19 38 58 / 0.6);
+}
+.peindre-papier {
+  position: absolute;
+  inset: var(--cy, 6%) var(--cx, 6%);
+  background: #fbf9f3 url("CHAMASITE/web/papier.png");
+  box-shadow: inset 2px 3px 6px rgb(19 38 58 / 0.35);
 }
 .peindre-esquisse,
 .peindre-toile canvas {
+  clip-path: inset(var(--cy, 6%) var(--cx, 6%));
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3260,4 +3350,9 @@ dialog {
   .contacts li:nth-child(1):hover { background: var(--rose); color: var(--encre-bleue); }
   .contacts li:nth-child(2):hover { background: var(--foret); color: var(--ivoire); }
   .contacts li:nth-child(3):hover { background: var(--soleil); color: var(--encre-bleue); }
+}
+
+/* Réserve la place de la grille avant son affichage, pour que le pied de page ne saute pas. */
+.accrochage:not(:has(*)) {
+  min-height: 150svh;
 }
